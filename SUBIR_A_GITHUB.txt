@@ -1,0 +1,390 @@
+/**
+ * =====================================================================
+ * GUÍA: CÓMO SUBIR TU PROYECTO A GITHUB
+ * =====================================================================
+ * 
+ * Sigue estos pasos para publicar tu proyecto en GitHub de forma segura
+ * 
+ * =====================================================================
+ */
+
+// =====================================================================
+// PASO 0: VERIFICACIÓN PREVIA
+// =====================================================================
+
+ANTES DE HACER NADA:
+
+□ Tienes instalado Git en tu máquina
+  Verifica: git --version
+  
+□ Tienes cuenta en GitHub
+  https://github.com
+
+□ Archivo .gitignore está en la raíz
+  Ya lo creé automáticamente
+
+□ Verificas que NO subirás archivos privados
+  git status (no debe mostrar CREDENCIALES_PRIVADAS.txt)
+
+// =====================================================================
+// PASO 1: INSTALAR Y CONFIGURAR GIT
+// =====================================================================
+
+DESCARGA E INSTALA GIT:
+
+Windows:
+  https://git-scm.com/download/win
+  Descarga e instala con opciones por defecto
+
+Mac:
+  brew install git
+
+Linux:
+  sudo apt install git
+
+VERIFICA INSTALACIÓN:
+  git --version
+
+CONFIGURA TU IDENTIDAD (importante para commits):
+
+  git config --global user.name "Tu Nombre"
+  git config --global user.email "tu_email@example.com"
+
+VERIFICA CONFIGURACIÓN:
+  git config --global --list
+
+// =====================================================================
+// PASO 2: CREAR REPOSITORIO EN GITHUB
+// =====================================================================
+
+EN TU NAVEGADOR:
+
+1. Ve a https://github.com
+2. Login con tu cuenta
+3. Click en "+" (esquina superior derecha)
+4. Click en "New repository"
+
+LLENA EL FORMULARIO:
+
+Repository name:
+  → tienda-belen (o el nombre que prefieras)
+
+Description (opcional):
+  → "Sistema de gestión de inventario con React y Node.js"
+
+Public / Private:
+  → Public (para que otros vean el código)
+  → Private (si solo quieres acceso)
+
+Initialize this repository with:
+  ☐ NO marques nada (lo haremos desde la terminal)
+
+Click: "Create repository"
+
+RESULTADO:
+  → Tendrás una URL como:
+    https://github.com/tuusuario/tienda-belen
+
+// =====================================================================
+// PASO 3: INICIALIZAR REPOSITORIO LOCAL
+// =====================================================================
+
+ABRE TERMINAL (CMD, PowerShell o Bash) en tu máquina
+
+NAVEGA A LA CARPETA DEL PROYECTO:
+
+  Windows (PowerShell):
+    cd C:\Users\eduki\OneDrive\Desktop\PROYECTO
+
+  Mac/Linux:
+    cd ~/Desktop/PROYECTO
+
+INICIALIZA REPOSITORIO GIT:
+
+  git init
+
+VERIFICA:
+  git status
+
+Deberías ver:
+  On branch master
+  No commits yet
+  ...
+
+// =====================================================================
+// PASO 4: AGREGAR TODOS LOS ARCHIVOS (EXCEPTO PRIVADOS)
+// =====================================================================
+
+VERIFICA QUÉ SE VA A SUBIR:
+
+  git status
+
+DEBERÍAS VER:
+  ✅ frontend/
+  ✅ backend/
+  ✅ README.md
+  ✅ DOCUMENTACION.js
+  ✅ INSTRUCCIONES.md
+  ✅ .gitignore
+  ✅ .env.example (en backend)
+
+  ❌ NO debería ver:
+  ❌ CREDENCIALES_PRIVADAS.txt
+  ❌ .env (real)
+  ❌ CONFIRMACION_DATOS_GUARDADOS.txt
+  ❌ GUIA_SEGURIDAD.txt
+
+Si ves archivos privados, revisa que .gitignore esté correcto.
+
+AGREGAR TODOS LOS ARCHIVOS SEGUROS:
+
+  git add .
+
+VERIFICA NUEVAMENTE:
+
+  git status
+
+Deberías ver archivos en "Changes to be committed" (verde)
+
+// =====================================================================
+// PASO 5: HACER PRIMER COMMIT
+// =====================================================================
+
+UN COMMIT ES UNA "foto" del proyecto en ese momento
+
+CREA TU PRIMER COMMIT:
+
+  git commit -m "Inicial: Setup completo de Tienda Belén"
+
+VERIFICA:
+
+  git status
+
+Deberías ver:
+  On branch master
+  nothing to commit, working tree clean
+
+// =====================================================================
+// PASO 6: CONECTAR CON GITHUB
+// =====================================================================
+
+AGREGA LA URL REMOTA (desde GitHub):
+
+  git remote add origin https://github.com/tuusuario/tienda-belen.git
+
+REEMPLAZA:
+  - "tuusuario" → tu username de GitHub
+  - "tienda-belen" → nombre del repositorio
+
+VERIFICA CONEXIÓN:
+
+  git remote -v
+
+Deberías ver dos líneas con tu URL
+
+// =====================================================================
+// PASO 7: SUBIR A GITHUB (PUSH)
+// =====================================================================
+
+SUBE TUS ARCHIVOS:
+
+  git branch -M main
+  git push -u origin main
+
+PRIMERA VEZ EN WINDOWS/MAC:
+  Te pedirá autenticación de GitHub
+  Sigue las instrucciones en pantalla
+
+PARA FUTURAS SUBIDAS:
+
+  git push
+
+// =====================================================================
+// PASO 8: VERIFICAR EN GITHUB
+// =====================================================================
+
+ABRE TU NAVEGADOR:
+
+  https://github.com/tuusuario/tienda-belen
+
+VERIFICA QUE VES:
+
+  ✅ Carpeta frontend/
+  ✅ Carpeta backend/
+  ✅ README.md
+  ✅ DOCUMENTACION.js
+  ✅ INSTRUCCIONES.md
+  ✅ .gitignore
+  ✅ Commit "Inicial: Setup..."
+
+  ❌ NO debe aparecer:
+  ❌ CREDENCIALES_PRIVADAS.txt
+  ❌ .env
+  ❌ node_modules/
+
+¡LO HICISTE! 🎉
+
+// =====================================================================
+// RESUMEN DE COMANDOS
+// =====================================================================
+
+PARA FUTURAS CAMBIOS:
+
+1. Modifica archivos en tu máquina
+
+2. Verifica cambios:
+   git status
+
+3. Agrega cambios:
+   git add .
+
+4. Commits:
+   git commit -m "Descripción de qué cambiaste"
+
+5. Sube:
+   git push
+
+EJEMPLO:
+
+  # Editas el README.md
+  git add README.md
+  git commit -m "Update: Mejorar documentación"
+  git push
+
+// =====================================================================
+// MENSAJES DE COMMIT (BUENAS PRÁCTICAS)
+// =====================================================================
+
+USA ESTE FORMATO:
+
+  git commit -m "Tipo: Descripción breve"
+
+TIPOS:
+  - "Initial:" → Primer commit
+  - "Add:" → Agregar nueva funcionalidad
+  - "Fix:" → Arreglar un bug
+  - "Update:" → Cambios/mejoras
+  - "Docs:" → Solo documentación
+  - "Refactor:" → Reorganizar código
+
+EJEMPLOS:
+
+  git commit -m "Initial: Setup completo de Tienda Belén"
+  git commit -m "Add: Validaciones en formulario de login"
+  git commit -m "Fix: Error al cambiar estado de producto"
+  git commit -m "Update: Mejorar estilos de tabla"
+  git commit -m "Docs: Actualizar README con instrucciones"
+
+// =====================================================================
+// SOLUCIÓN DE PROBLEMAS
+// =====================================================================
+
+ERROR: "fatal: not a git repository"
+SOLUCIÓN: 
+  git init
+  (estás en la carpeta correcta?)
+
+ERROR: "fatal: pathspec '...' did not match any files"
+SOLUCIÓN:
+  git add .  (con punto)
+
+ERROR: "permission denied" al hacer push
+SOLUCIÓN:
+  Genera SSH key o usa token de acceso
+  https://docs.github.com/en/authentication
+
+ERROR: "CREDENCIALES_PRIVADAS.txt fue subido"
+SOLUCIÓN:
+  1. git rm --cached CREDENCIALES_PRIVADAS.txt
+  2. Agrega a .gitignore
+  3. git commit -m "Remove: Archivos privados"
+  4. git push
+
+ERROR: ".env fue subido por accidente"
+SOLUCIÓN:
+  1. Cambia contraseñas de MySQL inmediatamente
+  2. Genera nuevo JWT_SECRET
+  3. git rm --cached .env
+  4. Agrega a .gitignore
+  5. git commit -m "Fix: Remove .env"
+  6. git push
+
+// =====================================================================
+// PARA OTROS DESARROLLADORES
+// =====================================================================
+
+SI ALGUIEN QUIERE CLONAR TU PROYECTO:
+
+PASO 1: Descargar
+  git clone https://github.com/tuusuario/tienda-belen.git
+  cd tienda-belen
+
+PASO 2: Instalar dependencias
+  cd backend && npm install
+  cd ../frontend && npm install
+
+PASO 3: Crear su .env local
+  cd backend
+  cp .env.example .env
+  # Edita .env con sus credenciales
+
+PASO 4: Crear setup.sql local
+  # Crea con sus propios datos
+
+PASO 5: Crear BD
+  mysql -u root -p < setup.sql
+
+PASO 6: Iniciar
+  # Terminal 1
+  cd backend && npm start
+  
+  # Terminal 2
+  cd frontend && npm run dev
+
+// =====================================================================
+// CHECKLIST FINAL
+// =====================================================================
+
+ANTES DE HACER GIT PUSH:
+
+□ .gitignore está en la raíz
+□ git status NO muestra archivos privados
+□ README.md NO contiene credenciales
+□ .env.example está (sin valores sensibles)
+□ Documentación completa
+□ Código sin errores en consola
+□ Commits con mensajes descriptivos
+□ Conectado con GitHub (git remote -v)
+
+DURANTE GIT PUSH:
+
+□ Autenticación en GitHub
+□ Sin errores de permisos
+□ Sin conflictos de merge
+
+DESPUÉS DE GIT PUSH:
+
+□ Repositorio visible en GitHub
+□ Archivos privados NO aparecen
+□ README se ve bien formateado
+□ Estructura clara de carpetas
+
+¡FELICIDADES! TU PROYECTO ESTÁ EN GITHUB 🚀
+
+// =====================================================================
+// REFERENCIAS
+// =====================================================================
+
+Documentación oficial:
+  https://docs.github.com/en/get-started
+
+Aprende Git:
+  https://git-scm.com/book/es/v2
+
+Token de acceso GitHub:
+  https://github.com/settings/tokens
+
+SSH Keys:
+  https://docs.github.com/en/authentication/connecting-to-github-with-ssh
+
+// =====================================================================

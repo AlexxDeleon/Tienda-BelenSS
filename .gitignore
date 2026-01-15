@@ -1,0 +1,131 @@
+# =====================================================================
+# .gitignore - RAÍZ DEL PROYECTO
+# =====================================================================
+# 
+# Este archivo le dice a Git qué NO debe subir a GitHub
+# Protege archivos sensibles y privados
+# 
+
+# =====================================================================
+# ARCHIVOS PRIVADOS (Credenciales y sensibles)
+# =====================================================================
+
+# Archivos con credenciales
+CREDENCIALES_PRIVADAS.txt
+CREDENCIALES_*.txt
+credentials*.txt
+passwords*.txt
+
+# Archivos de configuración local
+CONFIRMACION_DATOS_GUARDADOS.txt
+GUIA_SEGURIDAD.txt
+setup_local.sql
+
+# =====================================================================
+# VARIABLES DE ENTORNO
+# =====================================================================
+
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =====================================================================
+# DEPENDENCIAS
+# =====================================================================
+
+node_modules/
+bower_components/
+vendor/
+
+# =====================================================================
+# LOGS
+# =====================================================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =====================================================================
+# SISTEMA OPERATIVO
+# =====================================================================
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# =====================================================================
+# IDE Y EDITORES
+# =====================================================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.sublime-workspace
+*.sublime-project
+
+# =====================================================================
+# BUILD Y DIST
+# =====================================================================
+
+dist/
+build/
+.next/
+out/
+.nuxt
+.cache/
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+
+# =====================================================================
+# BASES DE DATOS
+# =====================================================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+database.yml
+
+# =====================================================================
+# ARCHIVOS TEMPORALES
+# =====================================================================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# =====================================================================
+# SISTEMA DE CONTROL
+# =====================================================================
+
+.git/
+.gitkeep
+
+# =====================================================================
+# OTROS
+# =====================================================================
+
+.env.production.local
+dist/

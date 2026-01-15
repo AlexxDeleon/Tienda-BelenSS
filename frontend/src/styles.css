@@ -1,0 +1,166 @@
+/* Estilos simples para melhorar aparência */
+:root{
+  --bg-start: #6dd5fa;
+  --bg-end: #2980b9;
+  --card:#ffffff;
+  --accent:#484ad8;
+  --muted:#6b7280;
+}
+
+html,body,#root{
+  height:100%;
+  margin:0;
+  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f5f5f5;
+  color: #0f1724;
+}
+
+.app-root{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:0;
+}
+
+.app-card{
+  width:100%;
+  max-width:980px;
+  background:var(--card);
+  border-radius:0;
+  box-shadow: none;
+  padding:28px;
+  border: none;
+  min-height: calc(100vh - 64px);
+}
+
+.app-title{
+  margin:0 0 16px 0;
+  color:var(--accent);
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+/* Login card override for nicer look */
+.login-paper {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.12);
+}
+
+/* Form spacing tweaks */
+.MuiTextField-root { margin-top:8px; }
+.MuiButton-root { margin-top:12px; }
+
+/* Tabla de productos */
+.tabla-productos {
+  background-color: #f5f5f5;
+}
+
+.tabla-productos .MuiTableHead-root {
+  background-color: #e0e0e0;
+}
+
+.tabla-productos .MuiTableCell-head {
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+}
+
+.tabla-productos .MuiTableCell-body {
+  padding: 12px;
+}
+
+.tabla-productos .MuiTableRow-root:hover {
+  background-color: #eeeeee;
+}
+
+/* Contenedor de acciones con botones separados */
+.acciones-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.acciones-container .MuiButton-root {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Animaciones para Botones */
+.MuiButton-root {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.MuiButton-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(59, 8, 107, 0.15) !important;
+}
+
+.MuiButton-root:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.MuiButton-contained:hover {
+  background-color: inherit !important;
+  filter: brightness(1.1);
+}
+
+/* Animaciones para Iconos */
+.MuiSvgIcon-root {
+  transition: all 0.3s ease;
+}
+
+.MuiButton-root:hover .MuiSvgIcon-root {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.MuiIconButton-root:hover .MuiSvgIcon-root {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* Animación Pulse para Avatar */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 107, 107, 0);
+  }
+}
+
+.MuiAvatar-root {
+  transition: all 0.3s ease;
+}
+
+.MuiButton-root:hover .MuiAvatar-root {
+  animation: pulse 1s infinite;
+}
+
+/* Sección informativa de la tienda */
+.tienda-info {
+  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 32px;
+  border-left: 5px solid #1976d2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tienda-info h3 {
+  color: #1976d2;
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.tienda-info p {
+  color: #555;
+  line-height: 1.6;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
